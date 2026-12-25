@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
 import { ModeProvider } from "@/context/ModeContext";
 import { SoundProvider } from "@/components/UI/SoundManager";
 import { Navbar } from "@/components/Navigation/Navbar";
@@ -7,31 +8,34 @@ import { CustomCursor } from "@/components/Navigation/CustomCursor";
 import { SmoothScrollProvider } from "@/components/UI/SmoothScrollProvider";
 
 export const metadata: Metadata = {
-  title: "DEEPAK AMAL WINSTAR J — Video Editor & Full Stack Developer",
+  title: "Karpaga Ganesh | AI & Data Science Engineer",
+
   description:
-    "Official Portfolio of Deepak Amal Winstar J. Builds | Edits | Creates. One Mind, Two Worlds, Limitless Possibilities. Cinematic Post-Production & Scalable Full Stack Engineering.",
+    "Official portfolio of Karpaga Ganesh, an AI & Data Science engineering student exploring artificial intelligence, machine learning, data analytics and software development.",
+
   keywords: [
-    "Deepak Amal Winstar J",
-    "Video Editor",
-    "Full Stack Developer",
-    "Premiere Pro",
-    "After Effects",
-    "DaVinci Resolve",
-    "CapCut",
-    "Next.js",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "Tailwind CSS",
-    "Color Grading",
-    "Creative Technologist",
+    "Karpaga Ganesh",
+    "AI and Data Science Engineer",
+    "Artificial Intelligence",
+    "Data Science",
+    "Machine Learning",
+    "Python Developer",
+    "Data Analytics",
+    "Software Development",
+    "SafeRoute AI",
+    "SENTINEL-X",
+    "FreshCart",
+    "QuickBite",
+    "GitHub",
   ],
-  authors: [{ name: "Deepak Amal Winstar J" }],
-  creator: "Deepak Amal Winstar J",
+
+  authors: [{ name: "Karpaga Ganesh" }],
+  creator: "Karpaga Ganesh",
+
   openGraph: {
-    title: "DEEPAK AMAL WINSTAR J — Video Editor & Full Stack Developer",
+    title: "Karpaga Ganesh | AI & Data Science Engineer",
     description:
-      "One Mind. Two Worlds. Limitless Possibilities. Awwwards-level interactive portfolio featuring 2K Canvas Scrollytelling.",
+      "Exploring AI, Data Science, Machine Learning and intelligent software solutions.",
     type: "website",
   },
 };

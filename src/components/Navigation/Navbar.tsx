@@ -135,7 +135,11 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center justify-center rounded-full border border-white/10 bg-neutral-900/80 p-1 mb-2">
             {(["video", "dual", "code"] as PortfolioMode[]).map((m) => (
               <button
-                key={m}
+                key={m === "video"
+  ? "DATA"
+  : m === "dual"
+  ? "ALL"
+  : "DEVELOPMENT"}
                 onClick={() => setMode(m)}
                 className={`flex-1 py-1.5 text-xs font-mono uppercase rounded-full transition-all ${
                   mode === m

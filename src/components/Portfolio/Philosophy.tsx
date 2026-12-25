@@ -17,11 +17,10 @@ export const Philosophy: React.FC = () => {
             <span>06 / Dual Philosophy</span>
           </div>
           <h3 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            “ONE MIND. TWO WORLDS. LIMITLESS POSSIBILITIES.”
+            “THINK BEYOND DATA. BUILD BEYOND LIMITS.”
           </h3>
           <p className="text-base sm:text-xl text-neutral-400 font-light leading-relaxed">
-            Visuals × Emotions × Impact on the timeline. Ideas × Technology × Solutions in the code. Good footage builds unforgettable stories; clean systems create brighter tomorrows.
-          </p>
+            Curiosity × Creativity × Technology. Every dataset tells a story, every problem creates an opportunity, and every solution brings us one step closer to innovation.          </p>
         </div>
 
         {/* Highlight Stats Bar */}

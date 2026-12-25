@@ -54,9 +54,9 @@ export const Preloader: React.FC<PreloaderProps> = ({
           <div className="w-full flex items-center justify-between text-xs font-mono tracking-widest text-neutral-400">
             <span className="flex items-center gap-2">
               <Flame className="h-4 w-4 text-brand-orange animate-pulse" />
-              DEEPAK AMAL WINSTAR J
+              KARPAGA GANESH K 
             </span>
-            <span className="text-neutral-300 font-mono">2K CANVASCROLL</span>
+            <span className="text-neutral-300 font-mono"> AI & DATA SCIENCE</span>
           </div>
 
           {/* Center Progress Counter */}
@@ -79,7 +79,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-xs font-mono text-neutral-300 tracking-wider">
-              <span>INITIALIZING 2K CINEMATIC SEQUENCE</span>
+              <span>INITIALIZING DIGITAL EXPERIENCE</span>
               <span>•</span>
               <span className="text-neutral-400 font-mono">
                 {loaded}/{total} FRAMES

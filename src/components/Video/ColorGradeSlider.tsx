@@ -45,11 +45,11 @@ export const ColorGradeSlider: React.FC = () => {
         <div className="mb-12 space-y-4 text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-brand-orange backdrop-blur-md">
             <Film className="h-3.5 w-3.5" />
-            <span>DaVinci Resolve Studio Color Science</span>
+            <span>Data Preparation & Analysis</span>
           </div>
 
           <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase font-display">
-            Color Grading <span className="text-gradient-orange">Mastery.</span>
+            Data Analysis  <span className="text-gradient-orange">Workflow.</span>
           </h3>
 
           <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
@@ -71,7 +71,7 @@ export const ColorGradeSlider: React.FC = () => {
           <div className="absolute inset-0">
             <img
               src="/sequence/frame_100.webp"
-              alt="DaVinci Resolve Graded"
+              alt="Prepared Dataset"
               className="h-full w-full object-cover"
             />
             {/* Graded Badge */}
@@ -88,7 +88,7 @@ export const ColorGradeSlider: React.FC = () => {
             <div className="relative h-full w-full" style={{ width: containerRef.current?.clientWidth || "100%" }}>
               <img
                 src="/sequence/frame_100.webp"
-                alt="RAW Camera Log"
+                alt="Raw Dataset"
                 style={{
                   filter: "saturate(0.3) contrast(0.7) brightness(1.2) sepia(0.1)",
                 }}
@@ -115,11 +115,11 @@ export const ColorGradeSlider: React.FC = () => {
           {/* Bottom HUD bar with color scopes */}
           <div className="absolute bottom-4 inset-x-4 flex items-center justify-between pointer-events-none text-[11px] font-mono text-neutral-400">
             <span className="hidden sm:inline bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm border border-white/10">
-              DRAG SLIDER TO COMPARE
+              DRAG TO COMPARE
             </span>
             <span className="bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm border border-white/10 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-brand-orange" />
-              Rec.709 • Kodak 2383 LUT • 35mm Grain
+              RAW DATA • CLEANING • ANALYSIS
             </span>
           </div>
         </div>

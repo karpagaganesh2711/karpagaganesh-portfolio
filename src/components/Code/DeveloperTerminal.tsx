@@ -1,46 +1,51 @@
 "use client";
 
 import React, { useState } from "react";
-import { Terminal, Copy, Check, CornerDownLeft, Sparkles } from "lucide-react";
+import { Terminal, CornerDownLeft } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export const DeveloperTerminal: React.FC = () => {
-  const [history, setHistory] = useState<Array<{ cmd: string; output: string }>>([
-    {
-      cmd: "whoami",
-      output: "Deepak Amal Winstar J — Video Editor & Full Stack Developer.",
-    },
-    {
-      cmd: "skills",
-      output:
-        "Full-Stack: Next.js 14, React 18, Node.js, MongoDB, TypeScript, Tailwind CSS\nPost-Production: Premiere Pro, After Effects, DaVinci Resolve, CapCut Desktop",
-    },
-  ]);
+  const [history, setHistory] = useState<
+    Array<{ cmd: string; output: string }>
+  >(() =>
+    PORTFOLIO_DATA.terminalCommands
+      .filter((item) => ["whoami", "skills"].includes(item.cmd))
+      .map((item) => ({ ...item }))
+  );
+
   const [inputVal, setInputVal] = useState("");
 
   const runCommand = (cmd: string) => {
     const trimmed = cmd.trim().toLowerCase();
+
     if (trimmed === "clear") {
       setHistory([]);
       setInputVal("");
       return;
     }
 
-    const matched = PORTFOLIO_DATA.terminalCommands.find((c) => c.cmd === trimmed);
+    const matched = PORTFOLIO_DATA.terminalCommands.find(
+      (item) => item.cmd === trimmed
+    );
+
     let output = "";
+
     if (matched) {
       output = matched.output;
     } else if (trimmed === "help") {
-      output = "Available commands: whoami, skills, projects, contact, status, clear";
+      output =
+        "Available commands: whoami, skills, projects, internship, contact, status, clear";
     } else {
-      output = `Command not found: "${cmd}". Type "help" for a list of available commands.`;
+      output = `Command not found: "${cmd}". Type "help" for available commands.`;
     }
 
     setHistory((prev) => [...prev, { cmd, output }]);
     setInputVal("");
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) => {
     if (e.key === "Enter" && inputVal.trim()) {
       runCommand(inputVal);
     }
@@ -49,6 +54,7 @@ export const DeveloperTerminal: React.FC = () => {
   return (
     <section className="relative z-20 bg-[#050505] px-6 py-20 sm:px-12 md:px-20 lg:px-28 border-t border-white/10">
       <div className="mx-auto max-w-5xl space-y-8">
+
         {/* Header */}
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-cyan-400 backdrop-blur-md">
@@ -57,18 +63,32 @@ export const DeveloperTerminal: React.FC = () => {
           </div>
 
           <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase font-display">
-            Developer <span className="text-cyan-400">Terminal.</span>
+            Engineering{" "}
+            <span className="text-cyan-400">Terminal.</span>
           </h3>
 
           <p className="text-sm sm:text-base text-neutral-400 font-light max-w-xl">
-            Direct access to system specs, backend architectures, and engineering profiles. Click a quick command or type below.
+            Explore my technical skills, development projects,
+            internship experience and engineering profile
+            through this interactive terminal.
           </p>
         </div>
 
-        {/* Quick Command Pills */}
+        {/* Quick Commands */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-neutral-500 mr-2">Quick run:</span>
-          {["whoami", "skills", "projects", "contact", "status", "clear"].map((cmd) => (
+          <span className="text-xs font-mono text-neutral-500 mr-2">
+            Quick run:
+          </span>
+
+          {[
+            "whoami",
+            "skills",
+            "projects",
+            "internship",
+            "contact",
+            "status",
+            "clear",
+          ].map((cmd) => (
             <button
               key={cmd}
               onClick={() => runCommand(cmd)}
@@ -79,40 +99,61 @@ export const DeveloperTerminal: React.FC = () => {
           ))}
         </div>
 
-        {/* Terminal Window Box */}
+        {/* Terminal Window */}
         <div className="rounded-2xl border border-white/15 bg-[#080808] shadow-[0_0_50px_rgba(0,229,255,0.08)] overflow-hidden font-mono text-xs sm:text-sm">
-          {/* Terminal Window Bar */}
+
+          {/* Terminal Bar */}
           <div className="flex items-center justify-between border-b border-white/10 bg-neutral-950 px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-red-500/80" />
               <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
               <span className="h-3 w-3 rounded-full bg-green-500/80" />
             </div>
-            <span className="text-xs text-neutral-400">deepak@workstation:~ (zsh)</span>
-            <span className="text-[11px] text-cyan-400 font-bold">NODE v20.x</span>
+
+            <span className="text-xs text-neutral-400">
+              ganesh@workstation:~ (bash)
+            </span>
+
+            <span className="text-[11px] text-cyan-400 font-bold">
+              AI & DS
+            </span>
           </div>
 
           {/* Terminal Body */}
           <div className="p-6 space-y-4 max-h-[360px] overflow-y-auto">
+
             {history.map((item, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <span className="text-neutral-500">➜</span>
-                  <span className="text-brand-orange font-semibold">deepak@dev</span>
+
+                  <span className="text-brand-orange font-semibold">
+                    ganesh@dev
+                  </span>
+
                   <span className="text-neutral-500">:~$</span>
-                  <span className="text-white font-medium">{item.cmd}</span>
+
+                  <span className="text-white font-medium">
+                    {item.cmd}
+                  </span>
                 </div>
+
                 <div className="whitespace-pre-wrap text-neutral-300 pl-4 border-l-2 border-white/10 leading-relaxed font-sans sm:font-mono text-xs">
                   {item.output}
                 </div>
               </div>
             ))}
 
-            {/* Live Prompt Input */}
+            {/* Live Prompt */}
             <div className="flex items-center gap-2 text-cyan-400 pt-2">
               <span className="text-neutral-500">➜</span>
-              <span className="text-brand-orange font-semibold">deepak@dev</span>
+
+              <span className="text-brand-orange font-semibold">
+                ganesh@dev
+              </span>
+
               <span className="text-neutral-500">:~$</span>
+
               <input
                 type="text"
                 value={inputVal}
@@ -121,13 +162,17 @@ export const DeveloperTerminal: React.FC = () => {
                 placeholder="type a command (try 'skills' or 'help')..."
                 className="flex-1 bg-transparent text-white outline-none placeholder:text-neutral-600 font-mono text-xs sm:text-sm"
               />
+
               <button
-                onClick={() => inputVal.trim() && runCommand(inputVal)}
+                onClick={() =>
+                  inputVal.trim() && runCommand(inputVal)
+                }
                 className="text-neutral-500 hover:text-cyan-400"
               >
                 <CornerDownLeft className="h-4 w-4" />
               </button>
             </div>
+
           </div>
         </div>
       </div>

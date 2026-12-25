@@ -1,4 +1,4 @@
-export type ProjectType = "video" | "code";
+export type ProjectType = "video" | "code" | "data";
 
 export interface Project {
   id: string;
@@ -130,7 +130,7 @@ export const PORTFOLIO_DATA = {
   projects: [
     {
       id: "saferoute-ai",
-      type: "code" as ProjectType,
+      type: "data" as ProjectType,
       title: "CRIME HOTSPOT VISUALIZATION",
       category: "AI & Geospatial Data Visualization",
       year: "2026",
@@ -199,7 +199,7 @@ export const PORTFOLIO_DATA = {
 
     {
       id: "financial-market-intelligence",
-      type: "code" as ProjectType,
+      type: "data" as ProjectType,
       title: "FINANCIAL MARKET INTELLIGENCE",
       category: "Data Science & Machine Learning",
       year: "2026",
@@ -233,7 +233,7 @@ export const PORTFOLIO_DATA = {
 
     {
       id: "freshcart",
-      type: "code" as ProjectType,
+      type: "data" as ProjectType,
       title: "FRESHCART — DATA ANALYTICS",
       category: "Internship Project • Phase 01",
       year: "2026",
@@ -268,7 +268,7 @@ export const PORTFOLIO_DATA = {
 
     {
       id: "quickbite",
-      type: "code" as ProjectType,
+      type: "data" as ProjectType,
       title: "QUICKBITE — BUSINESS ANALYTICS",
       category: "Intermediate Data Analytics • Project 02",
       year: "2026",

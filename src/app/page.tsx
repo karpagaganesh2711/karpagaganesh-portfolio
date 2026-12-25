@@ -52,7 +52,7 @@ export default function HomePage() {
       {/* Journey & Experience */}
       <Experience />
 
-      {/* Contact Deepak */}
+      {/* Contact Karpaga Ganesh */}
       <Contact />
 
       {/* Footer */}

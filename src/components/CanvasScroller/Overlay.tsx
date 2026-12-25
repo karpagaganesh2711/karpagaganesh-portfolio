@@ -69,7 +69,7 @@ export const Overlay: React.FC<OverlayProps> = ({
   return (
     <div className="relative h-full w-full pointer-events-none select-none">
       {/* ============================================================ */}
-      {/* SECTION 1: 0% Scroll - Deepak Amal Winstar J (Dual Hero)     */}
+      {/* SECTION 1: 0% Scroll - Karpaga Ganesh (AI & Data Science) */}
       {/* ============================================================ */}
       <motion.div
         style={{ opacity: s1Opacity, y: s1Y, scale: s1Scale }}
@@ -103,9 +103,9 @@ export const Overlay: React.FC<OverlayProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-base sm:text-2xl md:text-3xl font-light text-neutral-200">
-            <span className="text-gradient-fire font-bold">VIDEO EDITOR</span>
+            <span className="text-gradient-fire font-bold">AI & DATA SCIENCE</span>
             <span className="text-neutral-500">×</span>
-            <span className="text-cyan-400 font-bold">FULL STACK DEVELOPER</span>
+            <span className="text-cyan-400 font-bold">SOFTWARE ENGINEER </span>
           </div>
 
           <p className="mx-auto max-w-xl text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed">
@@ -161,16 +161,16 @@ export const Overlay: React.FC<OverlayProps> = ({
         <div className="max-w-2xl space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-red-400 backdrop-blur-md">
             <Film className="h-3.5 w-3.5" />
-            <span>01 / Cinematic Post-Production</span>
+            <span>01 / DATA INTELLIGENCE</span>
           </div>
 
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-            TURNING FOOTAGE <br />
-            <span className="text-gradient-fire">INTO EMOTIONS.</span>
+            TURNING DATA <br />
+            <span className="text-gradient-fire">INTO INSIGHTS.</span>
           </h2>
 
           <p className="text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed max-w-xl">
-            Editing isn&apos;t just cutting clips; it&apos;s pacing, psychological rhythm, sound foley, and color science that turns ordinary video into goosebumps.
+            Exploring data, discovering hidden patterns and transforming information into meaningful insights through Python, analytics and machine learning.
           </p>
 
           {/* Mini NLE Timeline Graphic */}
@@ -178,9 +178,9 @@ export const Overlay: React.FC<OverlayProps> = ({
             <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400">
               <span className="flex items-center gap-1.5 text-red-400">
                 <Scissors className="h-3 w-3" />
-                <span>NLE TIMELINE [24.00 FPS]</span>
+                <span>DATA PIPELINE [RAW → CLEAN]</span>
               </span>
-              <span>AUDIO STEMS: 32 CH</span>
+              <span>DATA PREPARATION</span>
             </div>
             {/* V1 Track */}
             <div className="h-4 bg-neutral-900 rounded flex gap-1 p-0.5 overflow-hidden">
@@ -203,15 +203,15 @@ export const Overlay: React.FC<OverlayProps> = ({
           <div className="flex flex-wrap gap-3 pt-2">
             <div className="glass-card flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-mono text-neutral-200">
               <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-              <span>Cinematic Pacing & Ramping</span>
+              <span>Data Cleaning & Preparation</span>
             </div>
             <div className="glass-card flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-mono text-neutral-200">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
-              <span>DaVinci Color Science</span>
+              <span>Exploratory Data Analysis</span>
             </div>
             <div className="glass-card flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-mono text-neutral-200">
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
-              <span>Sound Design Foley</span>
+              <span>Data Visualization</span>
             </div>
           </div>
         </div>
@@ -227,32 +227,32 @@ export const Overlay: React.FC<OverlayProps> = ({
         <div className="max-w-2xl space-y-6 flex flex-col items-end">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-cyan-400 backdrop-blur-md">
             <Terminal className="h-3.5 w-3.5" />
-            <span>02 / Full Stack Architecture</span>
+            <span>02 / INTELLIGENT ENGINEERING</span>
           </div>
 
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
-            BUILDING IDEAS <br />
-            <span className="text-cyan-400">INTO REAL SOLUTIONS.</span>
+            BUILDING INTELLIGENT <br />
+            <span className="text-cyan-400">SOLUTIONS.</span>
           </h2>
 
           <p className="text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed max-w-xl text-right">
-            Scalable, high-performance web applications built from scratch. Next.js App Router, Node.js microservices, MongoDB schemas, and 60 FPS Canvas visual computing.
+            Combining programming, artificial intelligence, backend development and modern web technologies to build practical software solutions.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-md pt-2">
             <div className="glass-card p-3.5 rounded-xl text-left border border-cyan-500/30 hover:border-cyan-400 transition-colors">
               <div className="flex items-center gap-2 text-cyan-400 mb-1">
                 <Code2 className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-white">Next.js & React</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-white">Python & Data Science</span>
               </div>
-              <p className="text-[11px] text-neutral-400">Server Actions, edge rendering, Framer Motion, and Tailwind CSS.</p>
+              <p className="text-[11px] text-neutral-400">Data preparation, exploratory analysis, visualization and machine learning experiments.</p>
             </div>
             <div className="glass-card p-3.5 rounded-xl text-left border border-cyan-500/30 hover:border-cyan-400 transition-colors">
               <div className="flex items-center gap-2 text-cyan-400 mb-1">
                 <Terminal className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-white">Node.js & MongoDB</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-white">Backend & Databases</span>
               </div>
-              <p className="text-[11px] text-neutral-400">RESTful APIs, WebSockets, real-time sync, and database modeling.</p>
+              <p className="text-[11px] text-neutral-400">FastAPI, PostgreSQL, SQLite and database-driven application development.Explore Video Works</p>
             </div>
           </div>
         </div>
@@ -274,12 +274,15 @@ export const Overlay: React.FC<OverlayProps> = ({
           </div>
 
           <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white uppercase leading-[1.05] drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]">
-            ONE MIND. <br />
-            <span className="text-gradient-orange">TWO WORLDS.</span>
+            <span className="text-gradient-orange">LEARN</span>
+            <br />
+            <span className="text-gradient-orange">BUILD</span>
+            <br />
+            <span className="text-gradient-orange">INNOVATE</span>
           </h2>
 
           <p className="mx-auto max-w-xl text-base sm:text-lg text-neutral-300 font-light">
-            Whether directing a commercial film or architecting a mission-critical web application — I deliver extraordinary results.
+            Every project is an opportunity to explore new technologies, solve problems and turn ideas into meaningful solutions.
           </p>
 
           {/* Dual Action CTAs */}
@@ -289,7 +292,7 @@ export const Overlay: React.FC<OverlayProps> = ({
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-red-600 to-brand-orange px-8 py-4 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-white shadow-[0_0_35px_rgba(255,34,0,0.4)] transition-all duration-300 hover:scale-105 active:scale-95"
             >
               <Film className="h-4 w-4" />
-              <span>Explore Video Works</span>
+              <span>Explore Data Projects</span>
             </button>
 
             <button
@@ -297,7 +300,7 @@ export const Overlay: React.FC<OverlayProps> = ({
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-cyan-500/40 bg-cyan-500/10 px-8 py-4 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider text-cyan-300 shadow-[0_0_35px_rgba(0,229,255,0.15)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-cyan-500/20 hover:border-cyan-400 active:scale-95"
             >
               <Terminal className="h-4 w-4" />
-              <span>Explore Full Stack Apps</span>
+              <span>Explore Development Projects</span>
             </button>
           </div>
         </div>

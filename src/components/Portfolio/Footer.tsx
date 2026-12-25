@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-6">
-          <span>DESIGNED & ENGINEERED AT 60 FPS</span>
+          <span>BUILDING IDEAS INTO REALITY</span>
           <button
             onClick={scrollToTop}
             className="flex items-center gap-1.5 text-neutral-400 hover:text-brand-orange transition-colors"
