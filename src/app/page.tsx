@@ -15,7 +15,6 @@ import { Philosophy } from "@/components/Portfolio/Philosophy";
 import { Experience } from "@/components/Portfolio/Experience";
 import { Contact } from "@/components/Portfolio/Contact";
 import { Footer } from "@/components/Portfolio/Footer";
-import { MobileHome } from "@/components/Portfolio/MobileHome";
 
 export default function HomePage() {
   const [loadedFrames, setLoadedFrames] = useState(0);
@@ -23,38 +22,37 @@ export default function HomePage() {
 
   return (
     <>
-      {/* DESKTOP EXPERIENCE */}
-      <div className="desktop-version">
-        <Preloader loaded={loadedFrames} total={totalFrames} />
+      <Preloader
+        loaded={loadedFrames}
+        total={totalFrames}
+      />
 
-        <ScrollyCanvas
-          totalFrames={totalFrames}
-          onLoadingProgress={(loaded) => setLoadedFrames(loaded)}
-        >
-          <Overlay />
-        </ScrollyCanvas>
+      <ScrollyCanvas
+        totalFrames={totalFrames}
+        onLoadingProgress={(loaded) => setLoadedFrames(loaded)}
+      >
+        <Overlay />
+      </ScrollyCanvas>
 
-        <Projects />
+      <Projects />
 
-        <div id="color-grade">
-          <ColorGradeSlider />
-        </div>
-
-        <div id="terminal">
-          <DeveloperTerminal />
-        </div>
-
-        <Capabilities />
-        <Philosophy />
-        <Experience />
-        <Contact />
-        <Footer />
+      <div id="color-grade">
+        <ColorGradeSlider />
       </div>
 
-      {/* MOBILE EXPERIENCE */}
-      <div className="mobile-version">
-        <MobileHome />
+      <div id="terminal">
+        <DeveloperTerminal />
       </div>
+
+      <Capabilities />
+
+      <Philosophy />
+
+      <Experience />
+
+      <Contact />
+
+      <Footer />
     </>
   );
 }

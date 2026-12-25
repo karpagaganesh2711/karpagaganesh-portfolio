@@ -70,7 +70,7 @@ export const ColorGradeSlider: React.FC = () => {
           {/* Layer 1: Graded Layer (Full Width) */}
           <div className="absolute inset-0">
             <img
-              src="/sequence/frame_100.webp"
+              src="/sequence/frame_100.png"
               alt="Prepared Dataset"
               className="h-full w-full object-cover"
             />
