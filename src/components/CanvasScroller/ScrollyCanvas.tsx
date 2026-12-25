@@ -1,7 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
-import { useScroll, useMotionValueEvent, useSpring, MotionValue } from "framer-motion";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  createContext,
+  useContext,
+} from "react";
+
+import {
+  useScroll,
+  useMotionValueEvent,
+  useSpring,
+  MotionValue,
+} from "framer-motion";
 
 interface ScrollyContextType {
   scrollYProgress: MotionValue<number>;
@@ -10,16 +23,68 @@ interface ScrollyContextType {
 const ScrollyContext = createContext<ScrollyContextType | null>(null);
 
 export const useScrolly = () => {
-  const ctx = useContext(ScrollyContext);
-  return ctx;
+  return useContext(ScrollyContext);
 };
 
 interface ScrollyCanvasProps {
   totalFrames?: number;
   onProgressUpdate?: (progress: number) => void;
   onLoadingProgress?: (loaded: number, total: number) => void;
-  children?: React.ReactNode | ((scrollYProgress: MotionValue<number>) => React.ReactNode);
-}
+  children?:
+    | React.ReactNode
+    | ((scrollYProgress: MotionValue<number>) => React.ReactNode);
+};
+
+// Image drawing helper
+const drawImageCover = (
+  ctx: CanvasRenderingContext2D,
+  canvas: HTMLCanvasElement,
+  img: HTMLImageElement
+) => {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const imgW = img.naturalWidth || img.width;
+  const imgH = img.naturalHeight || img.height;
+
+  if (imgW === 0 || imgH === 0) return;
+
+  const imgAspect = imgW / imgH;
+  const canvasAspect = w / h;
+
+  let renderW = w;
+  let renderH = h;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (canvasAspect > imgAspect) {
+    renderW = w;
+    renderH = w / imgAspect;
+    offsetY = (h - renderH) / 2;
+  } else {
+    renderH = h;
+    renderW = h * imgAspect;
+    offsetX = (w - renderW) / 2;
+  }
+
+  ctx.fillStyle = "#050505";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  ctx.drawImage(
+    img,
+    0,
+    0,
+    imgW,
+    imgH,
+    offsetX,
+    offsetY,
+    renderW,
+    renderH
+  );
+};
 
 export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
   totalFrames = 180,
@@ -29,18 +94,28 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef<number>(0);
+
   const animationFrameIdRef = useRef<number | null>(null);
+
+  const onLoadingProgressRef = useRef(onLoadingProgress);
+
   const [isFirstFrameLoaded, setIsFirstFrameLoaded] = useState(false);
 
-  // Framer Motion scroll tracking over the 500vh container
+  // Keep the latest loading callback without restarting image loading
+  useEffect(() => {
+    onLoadingProgressRef.current = onLoadingProgress;
+  }, [onLoadingProgress]);
+
+  // Scroll tracking
   const { scrollYProgress: rawScrollProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  // Inertia spring smoothing for buttery 60-120 FPS glide without discrete wheel jumps
+  // Smooth scrolling physics
   const smoothProgress = useSpring(rawScrollProgress, {
     stiffness: 100,
     damping: 26,
@@ -48,97 +123,88 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     restDelta: 0.0001,
   });
 
-  // Render a specific frame with object-fit: cover math
-  const renderFrame = useCallback((frameIndex: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
-    if (!ctx) return;
+  // Render a particular image frame
+  const renderFrame = useCallback(
+    (frameIndex: number) => {
+      const canvas = canvasRef.current;
 
-    // Clamp index
-    const clampedIndex = Math.max(0, Math.min(frameIndex, totalFrames - 1));
-    const img = imagesRef.current[clampedIndex];
+      if (!canvas) return;
 
-    if (!img || !img.complete || img.naturalWidth === 0) {
-      // If current frame isn't loaded yet, find closest loaded frame to prevent blank screen
+      const ctx = canvas.getContext("2d", {
+        alpha: false,
+      });
+
+      if (!ctx) return;
+
+      const clampedIndex = Math.max(
+        0,
+        Math.min(frameIndex, totalFrames - 1)
+      );
+
+      const img = imagesRef.current[clampedIndex];
+
+      // Draw requested frame if loaded
+      if (img && img.complete && img.naturalWidth > 0) {
+        drawImageCover(ctx, canvas, img);
+        return;
+      }
+
+      // Find the nearest available frame
       let fallbackImg: HTMLImageElement | null = null;
+
       for (let offset = 1; offset < totalFrames; offset++) {
-        const prev = imagesRef.current[clampedIndex - offset];
-        if (prev && prev.complete && prev.naturalWidth > 0) {
-          fallbackImg = prev;
-          break;
+        const prevIndex = clampedIndex - offset;
+        const nextIndex = clampedIndex + offset;
+
+        if (prevIndex >= 0) {
+          const prev = imagesRef.current[prevIndex];
+
+          if (prev && prev.complete && prev.naturalWidth > 0) {
+            fallbackImg = prev;
+            break;
+          }
         }
-        const next = imagesRef.current[clampedIndex + offset];
-        if (next && next.complete && next.naturalWidth > 0) {
-          fallbackImg = next;
-          break;
+
+        if (nextIndex < totalFrames) {
+          const next = imagesRef.current[nextIndex];
+
+          if (next && next.complete && next.naturalWidth > 0) {
+            fallbackImg = next;
+            break;
+          }
         }
       }
+
       if (fallbackImg) {
         drawImageCover(ctx, canvas, fallbackImg);
       }
-      return;
-    }
+    },
+    [totalFrames]
+  );
 
-    drawImageCover(ctx, canvas, img);
-  }, [totalFrames]);
-
-  // Object-fit: cover calculation helper
-  const drawImageCover = (
-    ctx: CanvasRenderingContext2D,
-    canvas: HTMLCanvasElement,
-    img: HTMLImageElement
-  ) => {
-    const w = canvas.width;
-    const h = canvas.height;
-    const imgW = img.naturalWidth || img.width;
-    const imgH = img.naturalHeight || img.height;
-
-    if (imgW === 0 || imgH === 0) return;
-
-    const imgAspect = imgW / imgH;
-    const canvasAspect = w / h;
-
-    let renderW = w;
-    let renderH = h;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    if (canvasAspect > imgAspect) {
-      // Canvas is wider than image: scale to canvas width
-      renderW = w;
-      renderH = w / imgAspect;
-      offsetY = (h - renderH) / 2;
-    } else {
-      // Canvas is taller than image: scale to canvas height
-      renderH = h;
-      renderW = h * imgAspect;
-      offsetX = (w - renderW) / 2;
-    }
-
-    ctx.fillStyle = "#050505";
-    ctx.fillRect(0, 0, w, h);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, renderW, renderH);
-  };
-
-  // Resize canvas with devicePixelRatio scaling
+  // Canvas resizing
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     const displayWidth = window.innerWidth;
     const displayHeight = window.innerHeight;
 
-    if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
+    if (
+      canvas.width !== displayWidth * dpr ||
+      canvas.height !== displayHeight * dpr
+    ) {
       canvas.width = displayWidth * dpr;
       canvas.height = displayHeight * dpr;
+
       canvas.style.width = `${displayWidth}px`;
       canvas.style.height = `${displayHeight}px`;
 
       const ctx = canvas.getContext("2d");
+
       if (ctx) {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
@@ -148,93 +214,130 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     renderFrame(currentFrameRef.current);
   }, [renderFrame]);
 
-  // Preload all 180 images into memory
+  // Load PNG sequence frames
   useEffect(() => {
     imagesRef.current = new Array(totalFrames).fill(null);
+
     let loadedCounter = 0;
+    let cancelled = false;
+    let hasRenderedInitialFrame = false;
 
-    const getWebpPath = (index: number) => {
+    setIsFirstFrameLoaded(false);
+    currentFrameRef.current = 0;
+
+    // PNG image path
+    const getFramePath = (index: number) => {
       const padded = String(index + 1).padStart(3, "0");
-      return `/sequence/frame_${padded}.webp`;
+
+      return `/sequence/frame_${padded}.png`;
     };
 
-    const getJpgPath = (index: number) => {
-      const padded = String(index + 1).padStart(3, "0");
-      return `/sequence/frame_${padded}.jpg`;
-    };
+    // Handle successful image loading
+    const handleImageLoaded = (
+      index: number,
+      img: HTMLImageElement
+    ) => {
+      if (cancelled) return;
 
-    // Priority load: frame 0 first for instant paint
-    const firstImg = new Image();
-    firstImg.src = getWebpPath(0);
-    firstImg.onload = () => {
-      imagesRef.current[0] = firstImg;
+      imagesRef.current[index] = img;
+
       loadedCounter++;
-      setIsFirstFrameLoaded(true);
-      handleResize();
-      renderFrame(0);
-      onLoadingProgress?.(loadedCounter, totalFrames);
 
-      // Then load remaining frames progressively
-      for (let i = 1; i < totalFrames; i++) {
-        const img = new Image();
-        img.src = getWebpPath(i);
-        img.onload = () => {
-          imagesRef.current[i] = img;
-          loadedCounter++;
-          onLoadingProgress?.(loadedCounter, totalFrames);
+      // Display the first available image
+      if (!hasRenderedInitialFrame) {
+        hasRenderedInitialFrame = true;
 
-          if (currentFrameRef.current === i) {
-            renderFrame(i);
-          }
-        };
-        img.onerror = () => {
-          // Fallback to 2K JPEG
-          const fallback = new Image();
-          fallback.src = getJpgPath(i);
-          fallback.onload = () => {
-            imagesRef.current[i] = fallback;
-            loadedCounter++;
-            onLoadingProgress?.(loadedCounter, totalFrames);
-          };
-        };
+        setIsFirstFrameLoaded(true);
+
+        renderFrame(currentFrameRef.current);
+      } else if (currentFrameRef.current === index) {
+        renderFrame(index);
       }
+
+      onLoadingProgressRef.current?.(
+        loadedCounter,
+        totalFrames
+      );
     };
 
-    firstImg.onerror = () => {
-      // Fallback path to 2K JPEG
-      firstImg.src = getJpgPath(0);
+    // Load individual frame
+    const loadFrame = (index: number) => {
+      const img = new Image();
+
+      img.decoding = "async";
+
+      img.onload = () => {
+        handleImageLoaded(index, img);
+      };
+
+      img.onerror = () => {
+        if (cancelled) return;
+
+        // Missing frames are skipped.
+        // The renderer will use the nearest available frame.
+        console.warn(
+          "Missing sequence frame:",
+          getFramePath(index)
+        );
+      };
+
+      img.src = getFramePath(index);
     };
 
+    // Load the first frame first
+    loadFrame(0);
+
+    // Progressively load remaining frames
+    for (let i = 1; i < totalFrames; i++) {
+      loadFrame(i);
+    }
+
+    // Resize listener
     window.addEventListener("resize", handleResize);
+
     handleResize();
 
+    // Cleanup
     return () => {
+      cancelled = true;
+
       window.removeEventListener("resize", handleResize);
-      if (animationFrameIdRef.current) {
+
+      if (animationFrameIdRef.current !== null) {
         cancelAnimationFrame(animationFrameIdRef.current);
+        animationFrameIdRef.current = null;
       }
     };
-  }, [totalFrames, handleResize, renderFrame, onLoadingProgress]);
+  }, [totalFrames, handleResize, renderFrame]);
 
-  // Subscribe to Framer Motion spring-smoothed scroll changes
-  useMotionValueEvent(smoothProgress, "change", (latestProgress) => {
-    onProgressUpdate?.(latestProgress);
+  // Scroll progress controls the image sequence
+  useMotionValueEvent(
+    smoothProgress,
+    "change",
+    (latestProgress) => {
+      onProgressUpdate?.(latestProgress);
 
-    // Map 0 -> 1 to frame index 0 -> totalFrames - 1
-    const frameIndex = Math.max(0, Math.min(Math.round(latestProgress * (totalFrames - 1)), totalFrames - 1));
+      const frameIndex = Math.max(
+        0,
+        Math.min(
+          Math.round(latestProgress * (totalFrames - 1)),
+          totalFrames - 1
+        )
+      );
 
-    if (frameIndex !== currentFrameRef.current) {
-      currentFrameRef.current = frameIndex;
+      if (frameIndex !== currentFrameRef.current) {
+        currentFrameRef.current = frameIndex;
 
-      if (animationFrameIdRef.current) {
-        cancelAnimationFrame(animationFrameIdRef.current);
+        if (animationFrameIdRef.current !== null) {
+          cancelAnimationFrame(animationFrameIdRef.current);
+        }
+
+        animationFrameIdRef.current = requestAnimationFrame(() => {
+          renderFrame(frameIndex);
+        });
       }
-
-      animationFrameIdRef.current = requestAnimationFrame(() => {
-        renderFrame(frameIndex);
-      });
     }
-  });
+  );
 
   return (
     <div
@@ -244,6 +347,7 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     >
       {/* Sticky viewport frame */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
+
         <canvas
           ref={canvasRef}
           className="absolute inset-0 block h-full w-full object-cover"
@@ -254,16 +358,22 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
           }}
         />
 
-        {/* Cinematic Vignette & Edge Blending into #050505 */}
+        {/* Cinematic vignette */}
         <div className="canvas-vignette absolute inset-0 z-[5]" />
 
-        {/* Subtle fiery glow accent that breathes with the background */}
+        {/* Background glow */}
         <div className="pointer-events-none absolute -bottom-32 left-1/2 h-[450px] w-[800px] -translate-x-1/2 rounded-full bg-brand-orange/10 blur-[140px]" />
 
-        {/* Narrative Parallax Overlay sitting at z-10 with smoothed scroll progress */}
-        <ScrollyContext.Provider value={{ scrollYProgress: smoothProgress }}>
+        {/* Narrative overlay */}
+        <ScrollyContext.Provider
+          value={{
+            scrollYProgress: smoothProgress,
+          }}
+        >
           <div className="absolute inset-0 z-10">
-            {typeof children === "function" ? children(smoothProgress) : children}
+            {typeof children === "function"
+              ? children(smoothProgress)
+              : children}
           </div>
         </ScrollyContext.Provider>
       </div>
