@@ -28,285 +28,539 @@ export interface SkillCategory {
 }
 
 export const PORTFOLIO_DATA = {
+  // ==========================================
+  // PERSONAL PROFILE
+  // ==========================================
+
   hero: {
-    name: "DEEPAK AMAL WINSTAR J",
-    shortName: "DEEPAK",
-    title: "Video Editor & Full Stack Developer",
-    tagline: "BUILDS | EDITS | CREATES",
-    subtagline: "One Mind. Two Worlds. Limitless Possibilities.",
-    status: "Available for High-Impact Editing & Engineering",
+    name: "KARPAGA GANESH",
+    shortName: "GANESH",
+    title: "AI & Data Science Engineer",
+    tagline: "ANALYSES | BUILDS | INNOVATES",
+    subtagline:
+      "Turning data into insights and ideas into intelligent solutions.",
+    status: "AI & Data Science Engineering Student",
     timecode: "00:01:24:12",
+
     videoSkills: [
-      { name: "Premiere Pro", tag: "Pr", color: "#ea77ff" },
-      { name: "After Effects", tag: "Ae", color: "#9999ff" },
-      { name: "DaVinci Resolve", tag: "Color", color: "#ff8c00" },
-      { name: "CapCut Desktop", tag: "Fast Cuts", color: "#ffffff" },
+      { name: "Python", tag: "Py", color: "#ea77ff" },
+      { name: "Pandas", tag: "Data", color: "#9999ff" },
+      { name: "NumPy", tag: "ML", color: "#ff8c00" },
+      { name: "Matplotlib", tag: "Viz", color: "#ffffff" },
     ],
+
     codeSkills: [
+      { name: "JavaScript", tag: "JS", color: "#f7df1e" },
       { name: "React", tag: "UI", color: "#61dafb" },
-      { name: "Next.js", tag: "App Router", color: "#ffffff" },
-      { name: "Node.js", tag: "Backend", color: "#68a063" },
-      { name: "MongoDB", tag: "Database", color: "#47a248" },
-      { name: "Tailwind CSS", tag: "Design", color: "#38bdf8" },
+      { name: "Next.js", tag: "Web", color: "#ffffff" },
+      { name: "FastAPI", tag: "API", color: "#009688" },
+      { name: "PostgreSQL", tag: "DB", color: "#38bdf8" },
     ],
+
     narrative: [
       {
         progress: [0, 0.22],
-        heading: "DEEPAK AMAL WINSTAR J",
-        subheading: "Video Editor & Full Stack Developer",
-        details: "One mind bridging cinematic post-production and scalable full-stack engineering.",
+        heading: "KARPAGA GANESH",
+        subheading: "AI & Data Science Engineer",
+        details:
+          "An engineering student passionate about artificial intelligence, data science, programming and building practical technology solutions.",
         align: "center" as const,
       },
       {
         progress: [0.25, 0.48],
-        heading: "TURNING FOOTAGE INTO EMOTIONS.",
-        subheading: "Cinematic Pacing • Color Grading • Sound Design",
-        details: "Cutting for rhythm, viewer retention, and emotional resonance using Premiere Pro, After Effects, and DaVinci Resolve.",
+        heading: "TURNING DATA INTO INSIGHTS.",
+        subheading:
+          "Python • Data Analysis • Visualization • Machine Learning",
+        details:
+          "Exploring datasets, preparing information, discovering patterns and transforming data into meaningful insights.",
         align: "left" as const,
       },
       {
         progress: [0.52, 0.75],
-        heading: "BUILDING IDEAS INTO REAL SOLUTIONS.",
-        subheading: "Next.js • React • Node.js • MongoDB",
-        details: "Architecting high-performance web applications, fluid motion systems, and rock-solid backend APIs.",
+        heading: "BUILDING INTELLIGENT SOLUTIONS.",
+        subheading:
+          "AI • Machine Learning • FastAPI • Web Development",
+        details:
+          "Developing practical applications that bring together programming, intelligent systems, databases and modern web technologies.",
         align: "right" as const,
       },
       {
         progress: [0.80, 0.98],
-        heading: "ONE MIND. TWO WORLDS.",
-        subheading: "Limitless Possibilities at 60 FPS",
-        details: "Ready to direct your visual narrative or engineer your next-generation digital platform.",
+        heading: "LEARN. BUILD. INNOVATE.",
+        subheading:
+          "From concepts to real-world projects.",
+        details:
+          "Continuously learning, experimenting and building technology that solves meaningful problems.",
         align: "center" as const,
       },
     ],
   },
-  stats: [
-    { label: "Video Views Generated", value: "10M+", detail: "Across YouTube & Reels" },
-    { label: "Rendering Performance", value: "60 FPS", detail: "Hardware-accelerated web" },
-    { label: "Projects Completed", value: "45+", detail: "Films, Commercials & Apps" },
-    { label: "Dual Disciplines", value: "100%", detail: "Cinema & Code mastery" },
-  ],
-  projects: [
-    // ==========================================
-    // 1. VIDEO EDITING & POST-PRODUCTION
-    // ==========================================
-    {
-      id: "cinematic-brand-film",
-      type: "video" as ProjectType,
-      title: "APEX HORIZONS — CINEMATIC FILM",
-      category: "Commercial & Sound Design",
-      year: "2024",
-      client: "Apex Media Group",
-      description: "An evocative cinematic commercial featuring dynamic speed ramps, sound foley, and custom DaVinci color grading.",
-      longDescription: "Directed the post-production workflow from raw log camera footage to 4K delivery. Engineered a rich soundscape with 32 audio stems (risers, whooshes, atmospheric hums), precision beat-synced cuts, and film-emulated 35mm grain.",
-      metrics: ["2.4M Organic Views", "DaVinci Rec.709 Color Grade", "32 Audio Stem Foley"],
-      tags: ["Premiere Pro", "DaVinci Resolve", "Sound Foley", "4K Mastering"],
-      accentColor: "#ff2200",
-      featured: true,
-      duration: "02:15",
-      aspectRatio: "2.39:1 Anamorphic",
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-    },
-    {
-      id: "high-retention-youtube",
-      type: "video" as ProjectType,
-      title: "TECH HORIZONS DOCUMENTARY",
-      category: "High-Retention YouTube Longform",
-      year: "2024",
-      client: "Horizon Tech Channel",
-      description: "Fast-paced documentary edit optimized for YouTube retention with kinetic typography and 3D mockups.",
-      longDescription: "Structured an engaging visual narrative designed for 65%+ average viewer retention. Built bespoke After Effects kinetic title cards, lower-thirds, sound effects punctuation, and visual B-roll pacing that keeps audiences hooked.",
-      metrics: ["72% Avg Viewer Retention", "+185K New Subscribers", "1080p60 Delivery"],
-      tags: ["After Effects", "Premiere Pro", "Kinetic Typography", "Motion Graphics"],
-      accentColor: "#ff4d00",
-      featured: true,
-      duration: "14:20",
-      aspectRatio: "16:9 Cinema",
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    },
-    {
-      id: "neon-music-video",
-      type: "video" as ProjectType,
-      title: "CYBER CITY — MUSIC VISUALIZER",
-      category: "Music Video & VFX Sync",
-      year: "2023",
-      client: "Velvet Synth Records",
-      description: "Atmospheric electronic music video featuring RGB glitch transitions, neon glows, and audio-reactive pacing.",
-      longDescription: "Crafted a futuristic visual journey synced to a synthesizer beat. Implemented complex speed ramping, optical flow retiming, chromatic aberration shifts, and multi-layered video overlays that pulse to the bassline.",
-      metrics: ["100% Beat Synchronized", "Custom LUT Creation", "CapCut & Premiere Pro"],
-      tags: ["Premiere Pro", "CapCut Desktop", "RGB VFX", "Music Sync"],
-      accentColor: "#ff8c00",
-      featured: true,
-      duration: "03:45",
-      aspectRatio: "2.35:1 Widescreen",
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-    },
-    {
-      id: "viral-social-reels",
-      type: "video" as ProjectType,
-      title: "VIRAL SOCIAL MEDIA CAMPAIGN",
-      category: "Vertical Short-Form / 9:16",
-      year: "2024",
-      client: "Fitness Elite Brand",
-      description: "Hyper-dynamic 9:16 vertical reels featuring micro-sound design, pop-in graphics, and thumb-stopping hooks.",
-      longDescription: "Executed a suite of 15 short-form videos engineered for Instagram Reels and TikTok. Engineered 1.5-second visual hooks, animated auto-captions, audio risers, and punchy color contrast that drove viral reach.",
-      metrics: ["4.8M Viral Views", "240% Engagement Lift", "15 Video Deliverables"],
-      tags: ["CapCut Desktop", "After Effects", "Vertical 9:16", "Sound Design"],
-      accentColor: "#ff3700",
-      featured: true,
-      duration: "00:45",
-      aspectRatio: "9:16 Vertical",
-      videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    },
 
-    // ==========================================
-    // 2. FULL STACK ENGINEERING & WEB APPS
-    // ==========================================
+  // ==========================================
+  // PROFILE STATISTICS
+  // ==========================================
+
+  stats: [
     {
-      id: "cloud-saas-platform",
+      label: "Academic Journey",
+      value: "3rd Year",
+      detail: "Bachelor's in AI & Data Science",
+    },
+    {
+      label: "FreshCart Records",
+      value: "2,577",
+      detail: "Cleaned and prepared",
+    },
+    {
+      label: "QuickBite Orders",
+      value: "14.6K",
+      detail: "Records analyzed",
+    },
+    {
+      label: "FreshCart Revenue",
+      value: "₹8.09L",
+      detail: "Revenue analyzed",
+    },
+  ],
+
+  // ==========================================
+  // PROJECTS
+  // ==========================================
+
+  projects: [
+    {
+      id: "saferoute-ai",
       type: "code" as ProjectType,
-      title: "NEXUS CLOUD — WORKFLOW SAAS",
-      category: "Full Stack Next.js 14 / MongoDB",
-      year: "2024",
-      client: "Nexus Labs",
-      description: "End-to-end cloud collaboration platform with real-time editing, team workspaces, and MongoDB storage.",
-      longDescription: "Architected a full-stack SaaS application using Next.js 14 App Router, Server Actions, and MongoDB Atlas. Features OAuth authentication, role-based access control, Stripe subscription billing, and sub-100ms API response latency.",
-      metrics: ["Sub-100ms API Latency", "100% Server Components", "Docker Containerized"],
-      tags: ["Next.js 14", "React", "Node.js", "MongoDB", "Tailwind CSS"],
+      title: "CRIME HOTSPOT VISUALIZATION",
+      category: "AI & Geospatial Data Visualization",
+      year: "2026",
+      client: "Independent Academic Project",
+
+      description:
+        "A crime data visualization project focused on identifying crime hotspots, exploring crime patterns and supporting safer route exploration.",
+
+      longDescription:
+        "SafeRoute-AI explores crime data using Python, data analysis and geospatial visualization. The project involves combining historical crime datasets, preparing approximately 40,000 records, geocoding location information and exploring hotspot visualization. The planned direction includes time-based crime patterns, risk scores and safer-route recommendations. The pilot area is Pollachi, Tamil Nadu.",
+
+      metrics: [
+        "Approximately 40K Records",
+        "Pollachi Pilot Area",
+        "Geospatial Visualization",
+      ],
+
+      tags: [
+        "Python",
+        "Pandas",
+        "Geopy",
+        "MapLibre",
+        "OpenStreetMap",
+        "Data Visualization",
+      ],
+
       accentColor: "#00e5ff",
       featured: true,
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com",
+
+      githubUrl: "https://github.com/karpagaganesh2711",
     },
+
     {
-      id: "realtime-chat-engine",
+      id: "sentinel-x",
       type: "code" as ProjectType,
-      title: "SYNCHRONY — REALTIME COLLAB",
-      category: "Node.js WebSockets & State Engine",
-      year: "2024",
-      client: "Synchrony Protocol",
-      description: "High-concurrency collaborative canvas with bi-directional WebSockets and low-latency state sync.",
-      longDescription: "Engineered a distributed real-time collaborative workspace allowing multiple users to edit simultaneously. Built on Node.js, Socket.io, and Redis pub/sub with operational transformation algorithms resolving conflicting user inputs.",
-      metrics: ["10K Concurrent Sockets", "Sub-15ms Round-trip", "Zero Disconnect Loss"],
-      tags: ["Node.js", "WebSockets", "Express", "MongoDB", "Redis"],
+      title: "SENTINEL-X",
+      category: "AI Security & Intelligent Systems",
+      year: "2026",
+      client: "Independent Project",
+
+      description:
+        "An autonomous AI security platform concept designed to monitor AI agents and identify potentially suspicious behavior.",
+
+      longDescription:
+        "SENTINEL-X explores the development of an AI security platform focused on monitoring AI agents. The project uses a Python FastAPI backend and includes API development, testing and experimentation with security-focused monitoring workflows.",
+
+      metrics: [
+        "FastAPI Prototype",
+        "API Testing",
+        "AI Security Research",
+      ],
+
+      tags: [
+        "Python",
+        "FastAPI",
+        "REST API",
+        "AI Security",
+        "Backend Development",
+      ],
+
       accentColor: "#38bdf8",
       featured: true,
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com",
+
+      githubUrl: "https://github.com/karpagaganesh2711",
     },
+
     {
-      id: "scrollytelling-canvas-engine",
+      id: "financial-market-intelligence",
       type: "code" as ProjectType,
-      title: "2K CANVAS SCROLLYTELLING ENGINE",
-      category: "HTML5 Canvas & Framer Motion",
-      year: "2024",
-      client: "Deepak Amal Winstar J",
-      description: "60 FPS 2K image sequence scrubbing engine with progressive preloading and spring inertia.",
-      longDescription: "Engineered this portfolio's core rendering engine: 180 frames of 2560x1440 WebP images scrubbed via Framer Motion useSpring and HTML5 Canvas 2D context with hardware DPI scaling and Lenis momentum scroll physics.",
-      metrics: ["60-120 FPS Benchmark", "2560x1440 2K Master", "Zero Layout Shift"],
-      tags: ["HTML5 Canvas", "Framer Motion", "Lenis", "TypeScript", "Next.js"],
-      accentColor: "#00f59b",
-      featured: true,
-      liveUrl: "http://localhost:3000",
-      githubUrl: "https://github.com",
-    },
-    {
-      id: "rest-microservices-api",
-      type: "code" as ProjectType,
-      title: "CORE MATRIX — API GATEWAY",
-      category: "Backend Architecture & Microservices",
-      year: "2023",
-      client: "Matrix Systems",
-      description: "High-throughput RESTful API gateway with JWT authentication, rate limiting, and MongoDB indexing.",
-      longDescription: "Designed an enterprise-grade backend architecture handling media processing jobs and user management. Includes asynchronous background worker queues, automated image/video transcoding webhooks, and comprehensive Swagger documentation.",
-      metrics: ["99.99% Uptime", "500 Req/sec Throughput", "Automated Webhooks"],
-      tags: ["Node.js", "Express", "MongoDB", "JWT", "Docker"],
+      title: "FINANCIAL MARKET INTELLIGENCE",
+      category: "Data Science & Machine Learning",
+      year: "2026",
+      client: "Independent Project",
+
+      description:
+        "A financial data analysis project exploring historical market information, feature engineering and machine learning models.",
+
+      longDescription:
+        "This project explores historical financial market data using Python. The workflow includes retrieving stock market data, preparing datasets, creating analytical features and experimenting with machine learning models to explore market patterns.",
+
+      metrics: [
+        "Historical Market Data",
+        "Feature Engineering",
+        "Machine Learning Experiments",
+      ],
+
+      tags: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Machine Learning",
+        "Data Analysis",
+      ],
+
       accentColor: "#818cf8",
       featured: true,
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com",
+
+      githubUrl: "https://github.com/karpagaganesh2711",
+    },
+
+    {
+      id: "freshcart",
+      type: "code" as ProjectType,
+      title: "FRESHCART — DATA ANALYTICS",
+      category: "Internship Project • Phase 01",
+      year: "2026",
+      client: "LogicByte Internship — Batch 011",
+
+      description:
+        "An e-commerce order analytics project involving data cleaning, database creation, SQL analysis and business reporting.",
+
+      longDescription:
+        "Completed the FreshCart internship project by cleaning raw e-commerce order data, preparing structured datasets and creating a SQLite database. Performed SQL analysis to calculate revenue, profit, monthly revenue, top-performing products and cancellation rates. Also created an Excel analysis workbook.",
+
+      metrics: [
+        "2,577 Cleaned Rows",
+        "₹8,09,220.15 Revenue",
+        "₹1,03,087.15 Profit",
+      ],
+
+      tags: [
+        "Python",
+        "Pandas",
+        "SQLite",
+        "SQL",
+        "Excel",
+        "Data Cleaning",
+      ],
+
+      accentColor: "#00e5ff",
+      featured: true,
+
+      githubUrl: "https://github.com/karpagaganesh2711",
+    },
+
+    {
+      id: "quickbite",
+      type: "code" as ProjectType,
+      title: "QUICKBITE — BUSINESS ANALYTICS",
+      category: "Intermediate Data Analytics • Project 02",
+      year: "2026",
+      client: "LogicByte Internship — Batch 011",
+
+      description:
+        "A food delivery analytics project exploring orders, customers, restaurants and rider information.",
+
+      longDescription:
+        "QuickBite involves analyzing multiple related datasets, identifying missing values, checking data quality, creating derived columns and preparing audit summaries. The project also includes generating an Excel analysis workbook for business insights.",
+
+      metrics: [
+        "14,673 Orders",
+        "3,200 Customers",
+        "180 Restaurants",
+      ],
+
+      tags: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Data Analysis",
+        "Excel",
+        "Data Quality",
+      ],
+
+      accentColor: "#38bdf8",
+      featured: true,
+
+      githubUrl: "https://github.com/karpagaganesh2711",
+    },
+
+    {
+      id: "registration-management",
+      type: "code" as ProjectType,
+      title: "MEMBER REGISTRATION SYSTEM",
+      category: "Full Stack Web Application",
+      year: "2026",
+      client: "Independent Project",
+
+      description:
+        "A web-based member registration and management application with database connectivity and data export functionality.",
+
+      longDescription:
+        "Developed a member registration and management application using Next.js, Drizzle ORM and PostgreSQL. The project includes a registration database, backend API endpoints, health-check testing and Excel export functionality.",
+
+      metrics: [
+        "PostgreSQL Database",
+        "API Health Endpoint",
+        "Excel Export",
+      ],
+
+      tags: [
+        "Next.js",
+        "React",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "TypeScript",
+      ],
+
+      accentColor: "#818cf8",
+      featured: true,
+
+      githubUrl: "https://github.com/karpagaganesh2711",
     },
   ] as Project[],
+
+  // ==========================================
+  // DATA WORKFLOW COMPARISON
+  // ==========================================
+
   colorGradeDemo: {
-    title: "COLOR GRADING COMPARISON",
-    subtitle: "From Flat RAW Camera Log to Final Film Emulation",
-    description: "Drag the slider to compare uncorrected Flat Log camera footage with my custom DaVinci Resolve color grade (Rec.709, Kodak 2383 film LUT emulation, skin-tone preservation, and contrast expansion).",
-    beforeLabel: "RAW Flat Log",
-    afterLabel: "DaVinci Resolve Grade",
+    title: "DATA WORKFLOW COMPARISON",
+
+    subtitle:
+      "From raw datasets to prepared information",
+
+    description:
+      "Data analysis starts with understanding raw information, preparing reliable datasets and transforming them into useful insights. This section can later feature a visual comparison of a real data preparation workflow.",
+
+    beforeLabel: "RAW DATASET",
+    afterLabel: "PREPARED DATASET",
   },
+
+  // ==========================================
+  // INTERACTIVE TERMINAL COMMANDS
+  // ==========================================
+
   terminalCommands: [
-    { cmd: "whoami", output: "Deepak Amal Winstar J — Video Editor & Full Stack Developer." },
-    { cmd: "skills", output: "Post-Production: Premiere Pro, After Effects, DaVinci Resolve, CapCut\nFull Stack: React, Next.js 14, Node.js, MongoDB, TypeScript, Tailwind CSS" },
-    { cmd: "projects", output: "Found 8 production projects: 4 Cinematic Video Edits + 4 Scalable Full Stack Web Applications." },
-    { cmd: "contact", output: "Email: deepak.winstar@gmail.com | Telegram: @deepak_winstar | Open for Global Work" },
-    { cmd: "status", output: "Available for Q3/Q4 Visionary Projects (Video Editing & Full Stack Web Apps)" },
+    {
+      cmd: "whoami",
+      output:
+        "Karpaga Ganesh — AI & Data Science Engineering Student.",
+    },
+
+    {
+      cmd: "skills",
+      output:
+        "Programming: Python, C, Java, JavaScript\nData Science: Pandas, NumPy, Matplotlib, Seaborn, Data Analysis\nDevelopment: React, Next.js, FastAPI, PostgreSQL\nTools: Git, GitHub, VS Code",
+    },
+
+    {
+      cmd: "projects",
+      output:
+        "Featured Projects:\n1. SafeRoute-AI — Crime Hotspot Visualization\n2. SENTINEL-X — AI Security Platform\n3. Financial Market Intelligence\n4. FreshCart — Data Analytics\n5. QuickBite — Business Analytics\n6. Member Registration System",
+    },
+
+    {
+      cmd: "internship",
+      output:
+        "LogicByte Internship — Batch 011\nCompleted Project 01: FreshCart\nWorked on Project 02: QuickBite.",
+    },
+
+    {
+      cmd: "contact",
+      output:
+        "GitHub: github.com/karpagaganesh2711\nEmail: Please add your professional email.",
+    },
+
+    {
+      cmd: "status",
+      output:
+        "Currently pursuing a Bachelor's degree in AI & Data Science. Learning, developing projects and preparing for professional opportunities.",
+    },
   ],
+
+  // ==========================================
+  // TECHNICAL CAPABILITIES
+  // ==========================================
+
   capabilities: [
     {
-      title: "Post-Production Suite",
-      type: "video" as const,
-      subtitle: "Cinematic pacing, narrative rhythm, and visual storytelling",
-      skills: [
-        { name: "Adobe Premiere Pro (Master Editing)", level: 98, note: "Pacing, multi-cam, speed ramping & delivery" },
-        { name: "DaVinci Resolve (Color Grading)", level: 94, note: "Color science, LUTs, Rec.709 & skin tones" },
-        { name: "After Effects (Motion Graphics & VFX)", level: 92, note: "Kinetic titles, lower thirds, tracking & clean plate" },
-        { name: "Sound Design & Audio Foley", level: 90, note: "Audio mastering, dialogue cleanup, risers & impacts" },
-        { name: "CapCut Desktop (Social Media / 9:16)", level: 96, note: "Fast hooks, animated auto-captions & viral trends" },
-      ],
-    },
-    {
-      title: "Full Stack Engineering",
-      type: "code" as const,
-      subtitle: "Robust, scalable architectures and modern web apps",
-      skills: [
-        { name: "Next.js 14 App Router & React 18", level: 96, note: "Server Components, streaming & edge delivery" },
-        { name: "Node.js & Express API Development", level: 94, note: "RESTful architecture, WebSockets & middleware" },
-        { name: "MongoDB & Database Modeling", level: 92, note: "Aggregation pipelines, indexing & schemas" },
-        { name: "TypeScript & Software Architecture", level: 95, note: "Type-safe systems, clean code & design patterns" },
-        { name: "Tailwind CSS & Responsive UI", level: 98, note: "Awwwards-level glassmorphism & micro-interactions" },
-      ],
-    },
-    {
-      title: "Creative Technology",
+      title: "AI & Data Science",
       type: "motion" as const,
-      subtitle: "Where video aesthetics meet browser physics",
+
+      subtitle:
+        "Exploring data, discovering patterns and developing intelligent solutions.",
+
       skills: [
-        { name: "HTML5 Canvas 2D Scrubbing", level: 98, note: "60 FPS 2K image sequence rendering" },
-        { name: "Framer Motion & Spring Physics", level: 95, note: "Inertia scrolling & fluid choreography" },
-        { name: "Lenis Momentum Scrolling", level: 94, note: "Silky trackpad & wheel physics" },
-        { name: "Web Audio API Synthesizer", level: 90, note: "Browser-generated ambient chimes" },
+        {
+          name: "Python Programming",
+          level: 65,
+          note: "Applied in data analysis and project development",
+        },
+        {
+          name: "Pandas & NumPy",
+          level: 65,
+          note: "Data cleaning, preparation and numerical analysis",
+        },
+        {
+          name: "Matplotlib & Seaborn",
+          level: 55,
+          note: "Data visualization and exploratory analysis",
+        },
+        {
+          name: "Machine Learning",
+          level: 50,
+          note: "Learning and experimenting with ML workflows",
+        },
+        {
+          name: "Data Analysis",
+          level: 60,
+          note: "Dataset preparation, analysis and reporting",
+        },
+      ],
+    },
+
+    {
+      title: "Programming & Databases",
+      type: "code" as const,
+
+      subtitle:
+        "Programming fundamentals, database management and backend development.",
+
+      skills: [
+        {
+          name: "C Programming",
+          level: 55,
+          note: "Programming fundamentals and problem solving",
+        },
+        {
+          name: "Java",
+          level: 50,
+          note: "Object-oriented programming fundamentals",
+        },
+        {
+          name: "SQL",
+          level: 60,
+          note: "Database queries and analytical reporting",
+        },
+        {
+          name: "PostgreSQL & SQLite",
+          level: 55,
+          note: "Database creation, management and querying",
+        },
+        {
+          name: "FastAPI",
+          level: 50,
+          note: "Python backend and API development",
+        },
+      ],
+    },
+
+    {
+      title: "Web Development & Tools",
+      type: "code" as const,
+
+      subtitle:
+        "Building web applications using modern development technologies.",
+
+      skills: [
+        {
+          name: "HTML, CSS & JavaScript",
+          level: 65,
+          note: "Frontend development fundamentals",
+        },
+        {
+          name: "React & Next.js",
+          level: 55,
+          note: "Component-based and full-stack web development",
+        },
+        {
+          name: "Drizzle ORM",
+          level: 45,
+          note: "Database integration and schema management",
+        },
+        {
+          name: "Git & GitHub",
+          level: 60,
+          note: "Version control and repository management",
+        },
+        {
+          name: "Tailwind CSS",
+          level: 55,
+          note: "Responsive interface development",
+        },
       ],
     },
   ] as SkillCategory[],
+
+  // ==========================================
+  // EDUCATION & EXPERIENCE
+  // ==========================================
+
   experience: [
     {
-      period: "2023 — Present",
-      role: "Lead Video Editor & Full Stack Engineer",
-      studio: "Deepak Studio & Autonomous Collaborations",
-      description: "Directing high-stakes video post-production for brands and content creators while architecting full-stack web applications with Next.js, Node.js, and MongoDB.",
+      period: "2026",
+      role: "Data Analytics Intern",
+      studio: "LogicByte — Batch 011",
+
+      description:
+        "Selected for an internship program and completed the FreshCart data analytics project. Also progressed to the QuickBite intermediate analytics project involving data cleaning, quality checks and business reporting.",
     },
+
     {
-      period: "2021 — 2023",
-      role: "Video Post-Production & Frontend Developer",
-      studio: "Apex Media Labs",
-      description: "Edited commercial campaigns, color-graded short films in DaVinci Resolve, and developed interactive digital web platforms.",
+      period: "Currently Pursuing",
+      role: "Bachelor's Degree — AI & Data Science",
+      studio: "Engineering Education",
+
+      description:
+        "Currently in the third year of engineering, developing knowledge in artificial intelligence, data science, programming, databases, statistics and software development.",
     },
+
     {
-      period: "2020 — 2021",
-      role: "Motion Designer & Web Developer",
-      studio: "Creative Pulse Studio",
-      description: "Designed kinetic typography in After Effects, edited YouTube content, and built responsive web interfaces.",
+      period: "Ongoing",
+      role: "Independent Project Development",
+      studio: "Personal Technical Projects",
+
+      description:
+        "Building and experimenting with practical projects including SafeRoute-AI, SENTINEL-X, Financial Market Intelligence and full-stack web applications.",
     },
   ],
+
+  // ==========================================
+  // SOCIAL LINKS
+  // ==========================================
+
   socials: [
-    { name: "GitHub", handle: "github.com/deepak", url: "https://github.com" },
-    { name: "LinkedIn", handle: "linkedin.com/in/deepak-amal-winstar", url: "https://linkedin.com" },
-    { name: "YouTube", handle: "@deepak_creates", url: "https://youtube.com" },
-    { name: "Instagram", handle: "@deepak_edits", url: "https://instagram.com" },
+    {
+      name: "GitHub",
+      handle: "github.com/karpagaganesh2711",
+      url: "https://github.com/karpagaganesh2711",
+    },
   ],
+
+  // ==========================================
+  // CONTACT INFORMATION
+  // ==========================================
+
   contact: {
-    email: "deepak.winstar@gmail.com",
-    telegram: "@deepak_winstar",
-    location: "Global / Available Worldwide",
+    email: "karpagaganesh27@gmail.com",
+    telegram: "",
+    location: "India",
   },
 };
