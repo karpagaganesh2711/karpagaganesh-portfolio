@@ -105,3 +105,41 @@
     );
   }
 }
+
+
+/* =========================================
+   RESPONSIVE PORTFOLIO EXPERIENCE
+   ========================================= */
+
+/* Desktop is the default experience */
+.desktop-version {
+  display: block;
+}
+
+.mobile-version {
+  display: none;
+}
+
+/* Mobile experience */
+@media screen and (max-width: 768px) {
+  .desktop-version {
+    display: none !important;
+  }
+
+  .mobile-version {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
